@@ -63,5 +63,6 @@ Expected: exit 0, required PASS checks for ``status`` and ``btn``, plus captured
 web/desktop screenshots under the run's ``captures/`` directory. Simulated
 results validate procedure flow, not the behavior of a real application.
 
-For live setup, locator selection, and flaky-test diagnostics, see
-:doc:`drivers_locators`. For image and timing evidence, see :doc:`visual_workflows`.
+See :ref:`web-drivers-and-locators` or :ref:`desktop-drivers-and-locators` for
+live setup and locator selection. See :doc:`visual_workflows` for image and
+timing evidence.

@@ -22,4 +22,5 @@ The plugin uses Colosseum's standard run artifacts. See the
 `output guide <https://tps01.github.io/colosseum-core/guides/output_artifacts.html>`__
 for summaries and SQLite queries. Plugin captures require artifacts enabled.
 
-See :doc:`drivers_locators` for driver-specific selectors and platform setup.
+See :ref:`web-drivers-and-locators` and :ref:`desktop-drivers-and-locators`
+for driver-specific selectors and platform setup.

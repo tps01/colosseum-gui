@@ -10,4 +10,16 @@ switch to CoreCLR.
 
 Run ``python -m pytest`` after driver changes. On an interactive Windows
 desktop, ``python scripts/spike_flaui.py`` checks the real FlaUI bridge.
-For test authors, see :doc:`drivers_locators`.
+For test authors, see :ref:`web-drivers-and-locators` and
+:ref:`desktop-drivers-and-locators`.
+
+FlaUI vendor DLLs
+-----------------
+
+Windows desktop automation loads vendored FlaUI 4.0.0 assemblies from
+``colosseum_gui/vendor/flaui/`` (MIT; see ``FlaUI-LICENSE.txt``).
+Refresh them with:
+
+.. code:: bash
+
+   python scripts/vendor_flaui_dlls.py
