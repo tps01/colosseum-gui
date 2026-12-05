@@ -36,16 +36,18 @@ class PlaywrightWebBackend:
         url = str(config.get("url") or "about:blank")
 
         self._pw = sync_playwright().start()
+        self._owns_page = False
         try:
             self._owns_browser = True
             if cdp_url:
-                self._browser = self._pw.chromium.connect_over_cdp(str(cdp_url))
+                self._browser = self._pw.chromium.connect_over_cdp(str(cdp_url), timeout=self._timeout_ms)
                 self._owns_browser = False
                 contexts = self._browser.contexts
                 self._owns_context = not contexts
                 self._context = contexts[0] if contexts else self._browser.new_context()
                 pages = self._context.pages
                 self._page = pages[0] if pages else self._context.new_page()
+                self._owns_page = not pages and not self._owns_context
             else:
                 launcher = getattr(self._pw, browser_name, None)
                 if launcher is None:
@@ -65,9 +67,9 @@ class PlaywrightWebBackend:
                 self._owns_context = True
                 self._context = self._browser.new_context(**context_kwargs)
                 self._page = self._context.new_page()
-                self._page.set_default_timeout(self._timeout_ms)
-                if url and url != "about:blank":
-                    self._page.goto(url, wait_until="domcontentloaded")
+            self._page.set_default_timeout(self._timeout_ms)
+            if not cdp_url and url != "about:blank":
+                self._page.goto(url, wait_until="domcontentloaded")
         except BaseException:
             self.close()
             raise
@@ -75,6 +77,7 @@ class PlaywrightWebBackend:
 
     def close(self) -> None:
         for closer in (
+            getattr(self, "_page", None) if self._owns_page else None,
             getattr(self, "_context", None) if getattr(self, "_owns_context", True) else None,
             getattr(self, "_browser", None) if getattr(self, "_owns_browser", True) else None,
         ):
@@ -86,7 +89,7 @@ class PlaywrightWebBackend:
         # close() is not that method, and swallowing the missing call leaves the
         # sync loop on this thread so the next suite slot cannot start Playwright.
         playwright = getattr(self, "_pw", None)
-        for name in ("_context", "_browser", "_pw"):
+        for name in ("_page", "_context", "_browser", "_pw"):
             if hasattr(self, name):
                 delattr(self, name)
         stop = getattr(playwright, "stop", None)
