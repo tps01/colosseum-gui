@@ -26,8 +26,10 @@ other accepted driver.
    timeout_s = 10                      # optional; seconds; default 10; stored as milliseconds
 
 When ``cdp_url`` is set, the browser name is not used to launch. The first
-existing browser context and page are reused. ``viewport`` is applied only on
-a launched browser.
+existing browser context and page are reused. If Colosseum creates a tab in an
+existing context, it closes that tab when the backend closes. ``timeout_s``
+limits the CDP connection and sets the default timeout for page operations.
+``viewport`` is applied only on a launched browser.
 
 gui.desktop
 -----------

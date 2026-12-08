@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+from unittest.mock import Mock
+
 import pytest
 
 
@@ -55,6 +58,41 @@ class _SyncPlaywright:
 class _Starter:
     def start(self) -> _SyncPlaywright:
         return _SyncPlaywright()
+
+
+@pytest.mark.parametrize("page_mode", ["existing", "created", "initialization-failure"])
+def test_attached_browser_timeout_and_page_ownership(monkeypatch, page_mode) -> None:
+    import playwright.sync_api as sync_api
+    from colosseum_gui.backends.web.playwright_driver import PlaywrightWebBackend
+
+    page = Mock()
+    context = Mock(pages=[page] if page_mode == "existing" else [])
+    context.new_page.return_value = page
+    browser = Mock(contexts=[context])
+    driver = Mock()
+    driver.chromium.connect_over_cdp.return_value = browser
+    monkeypatch.setattr(sync_api, "sync_playwright", lambda: SimpleNamespace(start=lambda: driver))
+
+    config = {"cdp_url": "http://127.0.0.1:9222", "timeout_s": 0.2}
+    if page_mode == "initialization-failure":
+        page.set_default_timeout.side_effect = RuntimeError("timeout setup failed")
+        with pytest.raises(RuntimeError, match="timeout setup failed"):
+            PlaywrightWebBackend(web_id=1, config=config)
+    else:
+        backend = PlaywrightWebBackend(web_id=1, config=config)
+        backend.close()
+        backend.close()
+
+    driver.chromium.connect_over_cdp.assert_called_once_with(config["cdp_url"], timeout=200)
+    page.set_default_timeout.assert_called_once_with(200)
+    if page_mode == "existing":
+        page.close.assert_not_called()
+        context.new_page.assert_not_called()
+    else:
+        page.close.assert_called_once_with()
+    context.close.assert_not_called()
+    browser.close.assert_not_called()
+    driver.stop.assert_called_once_with()
 
 
 def test_two_playwright_backends_in_one_process(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -43,3 +43,77 @@ Screenshots, trees and sidecars are saved files, without measurement artifact
 index rows. Capture requires artifacts enabled. Verification-only can compare
 explicit existing image files; live visible/text/enabled verifiers still open a
 backend. A previous database alone cannot reconstruct a product UI.
+
+Desktop product suites
+----------------------
+
+``col.gui.desktop`` drives the application under test from a procedure
+launched by the CLI or the operator runner (``colosseum --gui``).
+
+For a real Windows ``.exe`` (or a small harness) with multiple windows:
+
+1. Keep a **placeholder** ``-g`` TOML in the suite so CLI has a path
+   before setup.
+2. In suite setup, write a real ``gui.toml`` with absolute ``exe`` /
+   ``args`` / ``title``, then
+   ``col.config.load_config(..., force=True)`` again (CLI ``-g`` is
+   pinned; without ``force=True`` the reload is ignored).
+3. Use one ``[gui.desktop]`` row per **windowed** process Colosseum
+   should launch and attach to (``driver = "flaui"``, launch ``args=``
+   supported; use ``[[gui.desktop]]`` when the file has more than one
+   desktop row).
+4. Prove async product work with **side-effect files**
+   (``col.shared.verify.snapshot_files`` / ``verify_new_file`` /
+   ``verify_no_new_file``), not by re-implementing OCR inside Colosseum.
+5. **Background / windowless** processes (no UI to attach): start with
+   ``subprocess``, keep the ``Popen`` handle, terminate in teardown.
+   FlaUI ``close_all()`` only kills apps this plugin launched as desktop
+   sessions.
+6. Run on an **interactive** desktop session; leave fixture windows
+   uncovered (locked / remote sessions without a desktop will flake).
+
+Teaching suite (tiny Tk harness, multi-desktop, hotkey, file wait):
+
+.. code:: bash
+
+   pip install -e ../colosseum-shared
+   colosseum run-suite examples/desktop_suite/suite.toml -g examples/desktop_suite/config.toml
+
+See ``examples/desktop_suite/README.md``.
+
+Live automation examples
+------------------------
+
+Live webpage on localhost (serves the widget-factory site in
+``examples/test_webpage/``, Playwright):
+
+.. code:: bash
+
+   playwright install chromium
+   colosseum run examples/test_webpage.py -g examples/test_webpage/config.toml
+
+Live inbox **Notepad** on Windows (FlaUI’s own sample app; UIA3). No
+extra install beyond the plugin:
+
+.. code:: bash
+
+   colosseum run examples/test_notepad.py
+
+Live core runner UI as a **child** process (does not drive the window
+you launched the test from). Windows attaches by ``process_id`` (FlaUI).
+CustomTkinter does not expose native UIA button ids, so this example
+screenshots and dumps the tree rather than clicking. Prefer the Notepad
+example for a portable desktop smoke. Run from a terminal:
+
+.. code:: bash
+
+   colosseum run examples/test_runner_gui.py
+
+Driver-backed ops (for example ``automation_id=`` on desktop, or tree
+waits on web) raise ``GuiCapabilityError`` when the configured driver
+cannot perform them. When a capability error occurs, drivers that expose
+``capture_tree`` also write ``captures/capability_debug_tree.json``
+under the run output directory.
+
+Generic desktop click is best-effort and may miss on DPI or focus - same
+idea as generic SCPI on equipment.
