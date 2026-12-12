@@ -44,11 +44,12 @@ index rows. Capture requires artifacts enabled. Verification-only can compare
 explicit existing image files; live visible/text/enabled verifiers still open a
 backend. A previous database alone cannot reconstruct a product UI.
 
-Desktop product suites
-----------------------
+Multi-window product suite (desktop)
+------------------------------------
 
 ``col.gui.desktop`` drives the application under test from a procedure
-launched by the CLI or the operator runner (``colosseum --gui``).
+launched by the CLI or the operator runner (``colosseum --gui``). The steps
+below are for a multi-window product suite, not the sim smoke above.
 
 For a real Windows ``.exe`` (or a small harness) with multiple windows:
 
@@ -63,8 +64,9 @@ For a real Windows ``.exe`` (or a small harness) with multiple windows:
    supported; use ``[[gui.desktop]]`` when the file has more than one
    desktop row).
 4. Prove async product work with **side-effect files**
-   (``col.shared.verify.snapshot_files`` / ``verify_new_file`` /
-   ``verify_no_new_file``), not by re-implementing OCR inside Colosseum.
+   (install Shared; use ``col.shared.verify.snapshot_files`` /
+   ``verify_new_file`` / ``verify_no_new_file``), not by re-implementing OCR
+   inside Colosseum.
 5. **Background / windowless** processes (no UI to attach): start with
    ``subprocess``, keep the ``Popen`` handle, terminate in teardown.
    FlaUI ``close_all()`` only kills apps this plugin launched as desktop
@@ -115,5 +117,4 @@ cannot perform them. When a capability error occurs, drivers that expose
 ``capture_tree`` also write ``captures/capability_debug_tree.json``
 under the run output directory.
 
-Generic desktop click is best-effort and may miss on DPI or focus - same
-idea as generic SCPI on equipment.
+Generic desktop click is best-effort; it can miss if focus or DPI is wrong.

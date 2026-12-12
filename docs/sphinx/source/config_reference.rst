@@ -20,7 +20,7 @@ other accepted driver.
    driver = "playwright"               # optional; default playwright; sim or playwright
    url = "about:blank"                 # optional; default about:blank; launch path calls goto when it is not about:blank
    browser = "chromium"                # optional; default chromium; Playwright launcher name
-   headed = false                      # optional; default false; true for 1, true, yes, or on
+   headed = false                      # optional; default false; boolean true/false after TOML parse
    cdp_url = "http://127.0.0.1:9222"   # optional; when set, chromium.connect_over_cdp instead of launching
    viewport = "1280x720"               # optional; WIDTHxHEIGHT when launching; omitted leaves the Playwright context unset
    timeout_s = 10                      # optional; seconds; default 10; stored as milliseconds
