@@ -10,8 +10,6 @@ switch to CoreCLR.
 
 Run ``python -m pytest`` after driver changes. On an interactive Windows
 desktop, ``python scripts/spike_flaui.py`` checks the real FlaUI bridge.
-For test authors, see :ref:`web-drivers-and-locators` and
-:ref:`desktop-drivers-and-locators`.
 
 FlaUI vendor DLLs
 -----------------

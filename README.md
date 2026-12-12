@@ -15,13 +15,14 @@ First-party Colosseum plugin for **product UI automation** (`col.gui.web` /
 `col.gui.desktop`). This is not the core test-runner UI (`colosseum --gui`).
 
 Web and desktop are separate kinds, like `col.equipment.speca` vs
-`col.equipment.oscope`. Drivers implement each kind.
+`col.equipment.oscope`. Drivers implement each kind. For a first sim script,
+see [Getting started](https://tps01.github.io/colosseum-gui/guides/getting_started.html).
 
 ## Install
 
 Download the wheel from [GitHub Releases](https://github.com/tps01/colosseum-gui/releases)
-and install it in the same environment as core. Replace `<version>` with
-the downloaded filename. For development, use
+and install it in the same environment as core. Replace `<version>` with the
+version number in the downloaded filename. For development, use
 `python -m pip install -r requirements.txt`.
 
 ```bash
@@ -32,8 +33,8 @@ playwright install chromium
 This requires `colosseum-core` `>=0.18,<0.19` and registers the `gui` namespace through
 the `colosseum.plugins` entry point.
 
-That single package install includes Playwright, desktop drivers (FlaUI + bundled
-UIA DLLs on Windows; python-xlib on Linux; mss), and test/static tooling. On bare
+That package install includes Playwright, desktop drivers (FlaUI + bundled
+UIA DLLs on Windows; python-xlib on Linux; mss), and Pillow. On bare
 Ubuntu, also run `playwright install-deps` when using headed Chromium.
 
 ## Kind x driver matrix
@@ -59,12 +60,12 @@ write suites against `sim` and expect them to run on `generic` without changes.
 forwarded over `ssh -X`; use image or coordinates, not UIA-style locators.
 
 For live setup and selecting reliable locators, see the
-[web reference](https://tps01.github.io/colosseum-gui/api/web.html#web-drivers-and-locators) and the
-[desktop reference](https://tps01.github.io/colosseum-gui/api/desktop.html#desktop-drivers-and-locators).
+[web reference](https://tps01.github.io/colosseum-gui/api/web.html) and the
+[desktop reference](https://tps01.github.io/colosseum-gui/api/desktop.html).
 
-Do not use Calculator (FlaUI documents that `calc.exe` is the pre-Windows 8
-app only) or Task Manager (often elevated; UIA from a normal Python process
-cannot see it). Inbox Notepad is the portable target.
+**Targets that fail:** do not use Calculator (FlaUI documents that `calc.exe` is
+the pre-Windows 8 app only) or Task Manager (often elevated; UIA from a normal
+Python process cannot see it). Inbox Notepad is the portable target.
 
 ## Develop
 
