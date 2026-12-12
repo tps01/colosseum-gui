@@ -271,7 +271,8 @@ def press_key(*, web_id: int, key: str) -> None:
 
     :param web_id: Configured ``gui.web`` id from bench TOML.
     :type web_id: int
-    :param key: Key name (for example ``Tab`` or ``Enter``).
+    :param key: Playwright key name (for example ``Tab``, ``Enter``, ``Escape``, ``Backspace``,
+        or ``Control+Shift+P``).
     :type key: str
 
     :returns: None

@@ -188,7 +188,8 @@ def press_key(*, desktop_id: int, key: str) -> None:
 
     :param desktop_id: Configured ``gui.desktop`` id from bench TOML.
     :type desktop_id: int
-    :param key: Key name or chord (for example ``tab``, ``enter``, or ``ctrl+shift+p``).
+    :param key: Single key or chord for the desktop backend (for example ``tab``, ``enter``,
+        ``escape``, ``backspace``, or ``ctrl+shift+p``). Names are backend-specific.
     :type key: str
 
     :returns: None
