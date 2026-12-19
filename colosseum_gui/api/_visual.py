@@ -23,7 +23,6 @@ def save_screenshot_artifact(
     backend: Any,  # noqa: ANN401
     *,
     path: str,
-    kind: str,  # noqa: ARG001
 ) -> Path:
     artifact = resolve_artifact_path(path)
     backend.capture_screenshot(path=artifact)
@@ -33,7 +32,7 @@ def save_screenshot_artifact(
     return artifact
 
 
-def save_tree_artifact(backend: Any, *, path: str, kind: str) -> Path:  # noqa: ANN401, ARG001
+def save_tree_artifact(backend: Any, *, path: str) -> Path:  # noqa: ANN401
     artifact = resolve_artifact_path(path)
     tree = backend.capture_tree()
     artifact.write_text(json.dumps(tree, indent=2, sort_keys=True), encoding="utf-8")

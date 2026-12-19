@@ -349,7 +349,6 @@ def capture_screenshot(*, desktop_id: int, path: str) -> None:
     _visual.save_screenshot_artifact(
         get_desktop(desktop_id),
         path=path,
-        kind="gui_desktop_screenshot",
     )
 
 
@@ -369,7 +368,7 @@ def capture_tree(*, desktop_id: int, path: str = "captures/desktop_tree.json") -
     :returns: None
     """
     _logger.info("Capturing window tree of desktop %s to %s", desktop_id, path)
-    _visual.save_tree_artifact(get_desktop(desktop_id), path=path, kind="gui_desktop_tree")
+    _visual.save_tree_artifact(get_desktop(desktop_id), path=path)
 
 
 @measurement

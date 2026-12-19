@@ -444,7 +444,7 @@ def capture_screenshot(*, web_id: int, path: str) -> None:
     :returns: None
     """
     _logger.info("Capturing screenshot of web %s to %s", web_id, path)
-    _visual.save_screenshot_artifact(get_web(web_id), path=path, kind="gui_web_screenshot")
+    _visual.save_screenshot_artifact(get_web(web_id), path=path)
 
 
 @command
@@ -465,7 +465,7 @@ def capture_tree(*, web_id: int, path: str = "captures/web_tree.json") -> None:
     :raises GuiCapabilityError: Operation not supported by the configured driver.
     """
     _logger.info("Capturing page tree of web %s to %s", web_id, path)
-    _visual.save_tree_artifact(get_web(web_id), path=path, kind="gui_web_tree")
+    _visual.save_tree_artifact(get_web(web_id), path=path)
 
 
 @measurement
